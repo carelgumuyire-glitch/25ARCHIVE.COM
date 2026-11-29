@@ -364,7 +364,7 @@ body.popup .mp{opacity:0;pointer-events:none}
         ['SLADABIFOLDWALLET.png','SLADA BIFOLD WALLET'],['SLADA gloves.png','SLADA GLOVES']
       ];
       h+='<section class="concepts"><div class="tag">CONCEPTS</div><p class="lbl">PRADA X SLAWN</p><div class="cgrid">';
-      concepts.forEach(function(a){h+=btn({n:a[1],img:F+a[0],cut:true})});
+      concepts.forEach(function(a){h+=btn({n:a[1],img:F+a[0],cut:(/gloves/i.test(a[0])?'gentlehull':true)})});
       return h+'</div></section></div>';
     },
     people:function(){
