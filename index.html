@@ -284,7 +284,7 @@ body.popup .mp{opacity:0;pointer-events:none}
   /* ---------- item registry ---------- */
   var REG=[];
   function reg(o){REG.push(o);return REG.length-1}
-  function btn(o,cls,style){if(PREVIEW&&o.img)o=pvTile(o);var i=reg(o);return '<button class="item '+(cls||'')+'" data-i="'+i+'" aria-label="'+o.n+'"'+(style?' style="'+style+'"':'')+'>'+(o.img?'<img src="'+encodeURI(o.img)+'" alt="'+o.n+'">':o.art)+'</button>'}
+  function btn(o,cls,style){if(PREVIEW&&o.img)o=pvTile(o);var i=reg(o);return '<button class="item '+(cls||'')+'" data-i="'+i+'" aria-label="'+o.n+'"'+(style?' style="'+style+'"':'')+'>'+(o.img?'<img '+((cls||'').indexOf('rc')<0?'loading="lazy" ':'')+'decoding="async" src="'+encodeURI(o.img)+'" alt="'+o.n+'">':o.art)+'</button>'}
 
   function ph(label,bg,mark){return '<div class="ph" style="background:'+bg+';--page:'+bg+'">'+(mark?LOGO(bg):'')+'<span>'+label+'</span></div>'}
 
@@ -337,7 +337,7 @@ body.popup .mp{opacity:0;pointer-events:none}
       var F='POSTERS/';
       var list=[['25FAMILYB.png','25 FAMILY BUSINESS'],['SLDRselfwarposter.png','SLDR SELF-WAR POSTER'],['Untitled-2.png','25 SOUND SYSTEM',1]];
       var h='<div class="wrap"><div class="tag">POSTERS</div><div class="grid g-posters">';
-      list.forEach(function(a){h+=btn({n:a[1],img:F+a[0],cut:a[2]?false:true},'tall')});
+      list.forEach(function(a){h+=btn({n:a[1],img:F+a[0],cut:a[2]?false:(/^25FAMILYB/i.test(a[0])?'raglan':'gentle')},'tall')});
       return h+'</div></div>';
     },
     identity:function(){
@@ -353,7 +353,7 @@ body.popup .mp{opacity:0;pointer-events:none}
       /* ring order = the Readymag order, row 1 then row 2 */
       var ring=[
         ['okhaiposter.jpg','OKHAI POSTER'],['snakeranch.jpg','SNAKE RANCH'],['riots.jpg','PRAY FOR PARIS'],['NAIJA.jpg','NAIJA'],['cutout.jpg','CUTOUT'],['CHURCHOFLIGHT.jpg','CHURCH OF LIGHT'],['belly.jpg','BELLY'],
-        ['gunnv2.jpg','GUNN'],['MIGUELADROVA.jpg','MIGUEL ADROVA'],['BENZRINE.jpg','BENZRINE R129'],['YEXCUDI.png','YE CUDI'],['KD.jpg','KD'],['YZYSZN1.png','YZY SZN'],['GORBACHEV X LV.png','GORBACHEV X LV']
+        ['gunnv2.jpg','GUNN'],['MIGUELADROVA.jpg','MIGUEL ADROVA'],['BENZRINE.jpg','BENZRINE R129'],['YEXCUDI.png','YE CUDI'],['KD.jpg','KD'],['YZYSZN1.png','YZY SZN'],['GORBACHEV X LV.png','GORBACHEV X LV'],['EAMESPOSTER.png','EAMES POSTER']
       ];
       var h='<div class="wrap wide"><div class="tag">ILLUSTRATIONS</div><div class="ring-stage" id="ringStage"><div class="ring" id="ring">';
       ring.forEach(function(a,i){h+=btn({n:a[1],img:F+a[0]},'rc','--i:'+i)});
